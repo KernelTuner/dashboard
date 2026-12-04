@@ -43,7 +43,7 @@ class KTdashboard:
 
         # get the performance data
         data = list(cached_data["cache"].values())
-        data = [d for d in data if d[self.objective] != 1e20 and not isinstance(d[self.objective], str)]
+        data = [d for d in data if self.is_valid(d)]
 
         # use all data or just the first 1000 records in demo mode
         self.index = len(data)
@@ -154,6 +154,11 @@ class KTdashboard:
             row = pn.bind(self.update_data_selection, tune_param, multi_choice)
             self.dashboard.sidebar.append(row)
 
+    def is_valid(self, record):
+        """ Failed configurations have no objective value, or a placeholder for it """
+        value = record.get(self.objective)
+        return value is not None and value != 1e20 and not isinstance(value, str)
+
     def __del__(self):
         self.cache_file_handle.close()
 
@@ -247,7 +252,7 @@ class KTdashboard:
 
                 # process new contents (parse as JSON, make into dict that goes into source.stream)
                 new_contents_json = "{" + new_contents[:-1] + "}"
-                new_data = list(json.loads(new_contents_json).values())
+                new_data = [d for d in json.loads(new_contents_json).values() if self.is_valid(d)]
 
                 for i,element in enumerate(new_data):
 
