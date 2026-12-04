@@ -181,9 +181,6 @@ class KTdashboard:
         for k,v in self.selected_tune_params.items():
             mask &= self.data_df[k].isin(v)
 
-        index = self.data_df.index[mask].values
-        self.index = index
-
         data_df = self.data_df[mask]
         self.source.data = data_df
 
