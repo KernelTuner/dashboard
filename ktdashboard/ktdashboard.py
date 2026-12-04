@@ -37,6 +37,9 @@ class KTdashboard:
             self.objective = cached_data["objective"]
         else:
             self.objective = "time"
+        # newer cache files store a list of objectives, use the first one
+        if isinstance(self.objective, list):
+            self.objective = self.objective[0]
 
         # get the performance data
         data = list(cached_data["cache"].values())
