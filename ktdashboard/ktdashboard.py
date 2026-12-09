@@ -39,6 +39,8 @@ def main():
             "-m",
             "streamlit",
             "run",
+            "--server.showEmailPrompt=false",
+            "--browser.gatherUsageStats=false",
             script_path,
             "--",
         ]
