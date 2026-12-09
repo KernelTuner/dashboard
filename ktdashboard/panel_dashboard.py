@@ -14,7 +14,7 @@ from bokeh.models import (
 )
 from bokeh.plotting import ColumnDataSource, figure
 
-from dashboard import Dashboard
+from ktdashboard.dashboard import Dashboard
 
 
 class PanelDashboard:

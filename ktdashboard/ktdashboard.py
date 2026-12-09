@@ -49,7 +49,7 @@ def main():
         return
 
     if args.backend == "panel":
-        from panel_dashboard import serve_panel
+        from ktdashboard.panel_dashboard import serve_panel
 
         serve_panel(args.filename)
         return

@@ -28,5 +28,5 @@ setup(
         'Development Status :: 3 - Alpha ',
     ],
     install_requires=['bokeh','pandas','panel','streamlit','plotly'],
-    entry_points={'console_scripts': ['ktdashboard = ktdashboard.ktdashboard:cli']},
+    entry_points={'console_scripts': ['ktdashboard = ktdashboard.ktdashboard:main']},
 )
